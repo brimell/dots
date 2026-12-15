@@ -1,25 +1,30 @@
 # Vivaldi configuration
 
-This directory contains a sanitised extraction of the macOS Vivaldi profile, intended as a reference for reproducing the browser UI on Linux.
+This directory contains a safe importer for transferring selected UI settings from a macOS Vivaldi profile to the Linux Flatpak installation.
+
+## Import
+
+Copy the original `vivaldi-ui-config.zip` archive to the Linux machine, then run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/brimell/dots/main/Configs/Vivaldi/import.sh -o /tmp/import-vivaldi.sh
+bash /tmp/import-vivaldi.sh /path/to/vivaldi-ui-config.zip
+```
+
+The script stops Vivaldi, backs up the existing Linux Preferences file, merges selected settings, and leaves the Linux profile's unrelated data intact.
 
 ## Included
 
-- The active custom theme's colour, radius, blur and transparency settings.
-- Toolbar arrangement and saved layout attributes.
-- Built-in panel order and widths.
-- Address-bar, tab, menu and auto-hide preferences.
-- Built-in keyboard shortcuts, with macOS Command (Meta) modifiers translated to Linux Ctrl where appropriate.
+- Custom theme colours and appearance (the macOS-local background image is omitted).
+- Toolbar arrangement and saved layouts, excluding Mac web panels and extension panels.
+- Built-in panel position and widths.
+- Address-bar, tab, menu, status-bar and auto-hide preferences.
+- Keyboard shortcuts, translating macOS Command modifiers to Linux Ctrl and omitting macOS-only window commands.
 
-## Deliberately excluded
+## Excluded
 
-- Bookmarks and Speed Dials, passwords and autofill, history and tabs, extensions and extension configuration (these are handled by Vivaldi Sync).
+- Bookmarks and Speed Dials, passwords and autofill, history and tabs, extensions and extension configuration.
 - Cookies, authentication tokens, account state, encryption material, profile identifiers and other private browser data.
-- Custom web-panel URLs and extension panel entries.
+- Custom web-panel URLs, extension panel entries and extension-specific shortcut bindings.
 
-## Caveats
-
-The custom theme references a locally stored background image in the original macOS profile. That image was not included in the supplied archive, so the colour palette and other theme properties are preserved but the exact wallpaper/background image is not. To include it, export or locate the source image separately and add it as a distinct, reviewed asset.
-
-settings.json is a sanitised, portable reference document, not a raw Vivaldi Preferences file. Do not overwrite a Linux Preferences file with it. Vivaldi versions and operating-system-specific shortcuts can differ; review the shortcut mappings on the target installation before applying them.
-
-The source archive contained account/session material in addition to UI preferences. None of that material has been committed.
+The importer reads the supplied archive directly; it does not treat a hand-authored JSON reference as a native Vivaldi Preferences file. Review the script before running it if you want to inspect the exact changes.
