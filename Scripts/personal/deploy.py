@@ -5,6 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 def files():
     yield ROOT/'Configs/.local/share/hypr/hyde.lua', pathlib.Path('.local/share/hypr/hyde.lua')
+    yield ROOT/'Wallpapers/macos-mojave-night.jpg', pathlib.Path('.local/share/wallpapers/macos-mojave-night.jpg')
     config = ROOT / 'Configs/.config'
     selections = ['hypr/hyprland.lua', 'hypr/personal.lua', 'hypr/personal-animations.lua', 'hypr/personal-final.lua',
                   'hyde/config.toml', 'mimeapps.list', 'waybar/config.jsonc',
