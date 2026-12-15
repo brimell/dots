@@ -121,9 +121,14 @@ Reload Hyprland. This combination was confirmed working. Do not use Alt+Shift+Q 
 
 For troubleshooting, install wev and evtest. wev showed Command alone as Super_L/Mod4; evtest showed Ctrl+Q when the Linux profile translated Cmd+Q. After correcting the mapping the intended raw events are KEY_LEFTMETA and KEY_Q. evtest must monitor the actual virtual keyboard device; wev may not show compositor-consumed shortcuts.
 
+## Clipboard and pointer update (supersedes X11 startup advice above)
+Running prlcc under X11 broke clipboard synchronisation. Starting prlcp separately in a Wayland environment did not restore it. Restarting the complete prlcc agent in native Wayland mode restored clipboard functionality in the live session. Do not persist the X11 override as the default; native startup persistence and dynamic resizing coexistence remain to be verified. The old resize bridge must not override fixed multi-monitor modes.
+
+Both physical pointing devices report relative motion through event2. Use Parallels Optimise for games and Hyprland adaptive acceleration, sensitivity 0.0, force_no_accel=false, with adaptive per-device settings for both Parallels virtual mice. The user confirmed satisfactory pointer behaviour. Kitty Ctrl+A copies scrollback directly via wl-copy; Ctrl+C uses copy_or_interrupt and Ctrl+V pastes. Parallels maps the corresponding Command shortcuts to Ctrl. These bindings override ordinary shell Ctrl+A/V behaviour.
+
 ## Remaining work
-- Persist the XWayland prlcc startup and verify after reboot.
-- Test clipboard in both directions, shared folders and multi-monitor support.
+- Restore persistent native Wayland prlcc startup and verify clipboard after reboot; resolve dynamic resizing separately.
+- Verify clipboard in both directions after reboot, shared folders, and persistent multi-monitor layout.
 - Package the VM-specific scripts/configuration separately from generic dotfiles.
 - Complete architecture-aware installer and portable shell configuration before merging the modernisation branch.
 - Host-side AeroSpace and Parallels settings are manual configuration, not installed by guest dotfiles.
