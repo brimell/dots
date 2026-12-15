@@ -3,6 +3,7 @@
 set -uo pipefail
 failed=0
 check() { printf '\n> '; printf '%q ' "$@"; printf '\n'; "$@" || failed=$((failed+1)); }
+check python3 "$(dirname -- "${BASH_SOURCE[0]}")/theme.py"
 check hyprctl version
 errors=$(hyprctl configerrors 2>&1)
 if [[ -n ${errors//[[:space:]]/} && $errors != 'ok' ]]; then

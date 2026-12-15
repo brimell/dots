@@ -10,3 +10,9 @@ browser = "flatpak run com.vivaldi.Vivaldi"
 font = "JetBrainsMono Nerd Font"
 scale = 11
 position = "top"
+
+[wallpaper]
+backend = "hyprpaper"
+
+[desktop.start]
+notifications = "systemctl --user start swaync.service"

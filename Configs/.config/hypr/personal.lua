@@ -1,6 +1,29 @@
 -- Personal configuration recovered non-destructively from the Arch VM, 2026-12-15.
 -- Keep HyDE's defaults and generated themes; apply user policy after selected workflows.
 local M = {}
+-- Display managers need not source shell rc files. HyDE and personal launchers
+-- are deployed here, so establish their command path before startup callbacks.
+function M.session_path()
+    local home = os.getenv("HOME")
+    if not home or home == "" then return end
+    local local_bin = home .. "/.local/bin"
+    local current = os.getenv("PATH") or ""
+    local present = false
+    for entry in (current .. ":"):gmatch("([^:]*):") do
+        if entry == local_bin then present = true; break end
+    end
+    if not present then
+        hl.env("PATH", local_bin .. (current == "" and "" or ":" .. current))
+    end
+end
+M.session_path()
+-- Make services started through the user manager see the same launcher path.
+for _, key in ipairs({"dbus_share_picker", "systemd_share_picker"}) do
+    local command = hyde.config.start[key]
+    if type(command) == "string" and not command:match("%f[%w]PATH%f[%W]") then
+        hyde.config.start[key] = command .. " PATH"
+    end
+end
 local function personal_close()
     local window = hl.get_active_window()
     if window and (window.class or ""):lower():match("^steam") then

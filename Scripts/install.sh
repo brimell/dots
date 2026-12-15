@@ -510,7 +510,10 @@ EOF
 		fi
 	fi
 
-	"${installDir}/restore_thm.sh"
+	if ! "${installDir}/restore_thm.sh"; then
+		print_log -err "[theme] " -crit "ERROR" "Theme imports failed"
+		theme_failed=1
+	fi
 	print_log -g "[generate] " "cache ::" "Wallpapers..."
 	if [ "${flg_DryRun}" -ne 1 ]; then
 		# Initialize HyDE environment from deployed dotfiles so scripts don't need hyde-shell init.

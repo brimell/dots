@@ -639,9 +639,9 @@ if _is_main then
             print_item(item)
         end
     elseif cli.reload then
-        local item = M.reload and M.reload()
+        local item, err = M.reload()
         if not item then
-            io.stderr:write("Error: reload failed\n")
+            io.stderr:write("Error: shader reload failed: " .. tostring(err or "unknown error") .. "\n")
             os.exit(1)
         end
         print_item(item)

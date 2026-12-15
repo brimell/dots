@@ -101,17 +101,4 @@ Commit local changes, then run `bash Scripts/personal/update.sh`. It fetches `hy
 
 ## Incomplete runtime recovery
 
-An overlay now refuses to replace personal settings until every required runtime file, environment, and candidate Lua import has passed preflight. Do not work around this by copying a single loader or path.lua. See [the repaired installation failure](INSTALLER_FAILURE.md). A controlled repair can restore the complete runtime without modifying personal configuration:
-
-```sh
-bash Scripts/personal/backup.sh
-python3 Scripts/personal/deploy.py --runtime-only
-python3 Configs/.local/lib/hyde/pyutils/python_env.py create
-"$HOME/.local/state/hyde/python_env/bin/python" Configs/.local/lib/hyde/pyutils/python_env.py sync
-python3 Configs/.local/lib/hyde/pyutils/lua_env.py create
-python3 Scripts/personal/runtime.py
-hyprctl reload
-bash Scripts/personal/runtime-check.sh
-```
-
-Install the dependencies reported by upstream first (including uv/LuaRocks and their build requirements). These commands do not install missing system packages or theme archives. Runtime repair creates a private per-file rollback manifest. Existing desktop settings are preserved. Resolve legacy duplicate display bridge services before starting the new DBus service. A successful `configerrors` check alone cannot identify emergency fallback: the runtime checker also inspects bindings and submaps.
+An overlay now refuses to replace personal settings until the required runtime, external helpers, theme assets, generated state, managed dependencies and candidate Lua imports pass preflight. Do not repair an installation by copying only a loader or `path.lua`. Follow the [complete runtime and theme recovery procedure](THEME_REPAIR.md), which preserves existing settings and uses upstream manifests for downloaded assets. The [original installer failure diagnosis](INSTALLER_FAILURE.md) records why this was necessary.

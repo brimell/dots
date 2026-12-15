@@ -1,6 +1,6 @@
 # Migration status — 2026-12-15
 
-The initial deployment failed because a combined installer option returned a false success; see [failure diagnosis and verified repair](INSTALLER_FAILURE.md). That mechanism is now fixed, and the running VM has recovered through a reload with 255 bindings and zero automated runtime-check failures. Interactive checks remain outstanding.
+The initial deployment failed because a combined installer option returned a false success; see [failure diagnosis and verified repair](INSTALLER_FAILURE.md). That mechanism is now fixed, and the running VM has recovered through a reload with 255 bindings and zero automated runtime-check failures. The follow-up [theme repair](THEME_REPAIR.md) completed theme assets, generated state, startup PATH and missing external helpers. Interactive checks remain outstanding.
 
 Implementation completed on `migration/hyde`, based on official stable HyDE `cc824554` (v26.11.12). This branch is intended for staged deployment and runtime acceptance. It is not production verified and must not be merged into main until those checks succeed.
 
@@ -22,7 +22,7 @@ Remotes: origin = brimell/dots; upstream = prasanthrangan/hyprdots (deprecated);
 
 ## Upstream edits requiring attention on sync
 
-The four-line tail hook in `.local/share/hypr/hyde.lua` loads `personal-final` after selected workflows. User configuration alone loads before workflows on a direct hyde.lua entry path; the hook guarantees both entry paths honour personal policy. Keep this ordering when resolving updates. Other edits are user configuration seeds, portable Waybar seed styles, package manifest/browser choices and architecture guards. Upstream runtime scripts, theme engine and module definitions remain unchanged.
+The four-line tail hook in `.local/share/hypr/hyde.lua` loads `personal-final` after selected workflows. User configuration alone loads before workflows on a direct hyde.lua entry path; the hook guarantees both entry paths honour personal policy. Keep this ordering when resolving updates. Other edits are user configuration seeds, portable Waybar seed styles, package manifest/browser choices and architecture guards. Runtime naming and theme architecture remain upstream. Additional narrow fixes cover theme import failure propagation, GTK2 include spelling, shader diagnostics and desktop-only TOML export; see THEME_REPAIR.md.
 
 ## Verification
 
@@ -34,6 +34,6 @@ The VM was inspected read-only using Parallels. Current live configerrors was em
 
 ## Runtime acceptance still required
 
-The repair verified a real Hyprland reload, installed runtime and registered bindings. Full clean installation, fresh graphical login, theme regeneration cycle, clipboard transfer, interactive resizing, visual tray rendering and idle-lock cycle remain unverified. Run the commands in DEPLOYMENT.md and runtime-check.sh, including each manual check. Check application availability (code/thunar and optional tray applications), glyph fonts, installed Catppuccin gallery assets, GTK/Qt/Rofi/Hyprlock/notifications and Vivaldi launch/export after Flatpak installation. Vivaldi UI theme archive import needs the private source archive and documented browser interaction. AUR build success and Parallels Tools/kernel compatibility remain system-dependent. Use ROLLBACK.md from a TTY or snapshot if session startup fails.
+The repair verified a real Hyprland reload, installed runtime and registered bindings. Full clean installation, fresh graphical login, clipboard transfer, interactive resizing, visual tray rendering and idle-lock cycle remain unverified. Run the commands in DEPLOYMENT.md and runtime-check.sh, including each manual check. Check application availability (code/thunar and optional tray applications), glyph fonts, installed Catppuccin gallery assets, GTK/Qt/Rofi/Hyprlock/notifications and Vivaldi launch/export after Flatpak installation. Vivaldi UI theme archive import needs the private source archive and documented browser interaction. AUR build success and Parallels Tools/kernel compatibility remain system-dependent. Use ROLLBACK.md from a TTY or snapshot if session startup fails.
 
 Full system rollback uses the Parallels snapshot. Per-file overlay rollback deliberately does not uninstall packages or undo upstream system service actions. Keep backups private.

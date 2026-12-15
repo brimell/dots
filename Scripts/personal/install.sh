@@ -10,6 +10,7 @@ case ${1:---help} in
  --full)
    [[ $(uname -s) == Linux ]] || { echo 'Full installation requires Linux' >&2; exit 1; }
    python3 "$root/Scripts/personal/packages.py"
+   python3 "$root/Scripts/personal/seed-config.py"
    # Use a source AUR helper on ARM; never install an x86-only helper binary.
    export getAur=yay
    bash "$root/Scripts/install.sh" --install --restore --services --no-nvidia
@@ -17,6 +18,10 @@ case ${1:---help} in
    ;;
  *) echo "Usage: $0 --dry-run | --overlay | --full"; exit 2 ;;
 esac
+python3 "$root/Scripts/personal/seed-config.py"
+# Export the newly deployed TOML settings for shell tools immediately, including
+# the wallpaper backend. This is a one-shot parse, not a session restart.
+PATH="$HOME/.local/bin:$PATH" hyde-shell config --no-daemon
 if command -v systemctl >/dev/null; then systemctl --user daemon-reload; fi
 if command -v flatpak >/dev/null; then
  flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo

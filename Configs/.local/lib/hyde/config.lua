@@ -452,8 +452,8 @@ local function parse_config_files(tomlFile, envFile, hyprFile, hyprEnvFile, expo
         local hyprVars = {}
         flatten_hypr_dict(tomlContent, "", hyprVars)
         if #hyprVars == 0 then
-            logError("No Hyprland variables generated, skipping file write")
-            success2 = false
+            logDebug("No legacy Hyprlang overrides configured; skipping legacy output")
+            success2 = true
         else
             if hyprFile ~= "" then
                 local ok, werr = write_lines_to_file(hyprFile, hyprVars)

@@ -29,7 +29,10 @@ pacman = [
   "qt5-quickcontrols2", # for sddm theme ui elements
   "qt5-graphicaleffects", # for sddm theme effects
   # Window Manager
-  "awww", # wallpaper
+  "hyprpaper", # personal native wallpaper backend
+  "kconfig", # kwriteconfig6 used by theme generation
+  "xsettingsd", # GTK/XWayland theme settings
+  "swaync", # preserved personal notification daemon
   "grim", # screenshot tool
   "hyprpicker", # color picker
   "slurp", # region select for screenshot/screenshare

@@ -46,11 +46,27 @@ def check(home):
             errors.append(f'runtime version/content mismatch {relative}')
         elif source.stat().st_mode & 0o111 and source.read_bytes().startswith(b'#!') and not os.access(target, os.X_OK):
             errors.append(f'not executable {relative}')
+    # These are downloaded by upstream manifests, not stored in Configs/.
+    for relative in ('.local/lib/hyde/app2unit', '.local/bin/xdg-terminal-exec', '.local/lib/hyde/screenshot/grimblast'):
+        if not os.access(home/relative, os.X_OK):
+            errors.append(f'missing executable external runtime {relative}; restore the corresponding upstream dot')
     # These environments are prepared by upstream BEFORE restoring dotfiles.
     if not os.access(home/'.local/state/hyde/python_env/bin/python', os.X_OK):
         errors.append('missing HyDE Python environment; run upstream restore successfully first')
     if not (home/'.local/state/hyde/lua_env/share/lua/5.5/dkjson.lua').is_file():
         errors.append('missing Lua 5.5 bootstrap rocks; run upstream Lua environment setup first')
+    shader_candidates = [home/'.config/hypr/shaders/disable.frag', home/'.local/share/hypr/shaders/disable.frag', Path('/usr/share/hypr/shaders/disable.frag')]
+    if not any(path.is_file() and path.stat().st_size for path in shader_candidates):
+        errors.append('missing default shader assets; restore the upstream shader seeds before theme generation')
+    for relative in ('.config/hypr/themes/colors.conf', '.local/state/hyde/lua_state/colors.lua', '.local/state/hyde/lua_state/ui.lua'):
+        path = home/relative
+        if not path.is_file() or not path.stat().st_size:
+            errors.append(f'missing generated theme state {relative}; apply the selected theme before personal deployment')
+    import theme
+    try:
+        theme.check(home)
+    except (RuntimeError, OSError) as error:
+        errors.append(str(error))
     if errors:
         raise RuntimeError('Incomplete HyDE runtime; personal configuration was NOT replaced:\n' + '\n'.join(errors[:30]) + f'\n({len(errors)} failures)')
 

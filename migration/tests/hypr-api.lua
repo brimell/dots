@@ -60,6 +60,22 @@ local function policy()
     assert(values.general.col.inactive_border == 'rgba(343B4655)')
 end
 policy()
+-- Model SDDM's PATH without shell rc files. User module must make both deployed
+-- startup launchers resolvable, preserve system commands and avoid reload growth.
+local path = assert(os.getenv('PATH'))
+local local_bin = assert(os.getenv('HOME')) .. '/.local/bin'
+local count = 0
+for entry in (path .. ':'):gmatch('([^:]*):') do
+    if entry == local_bin then count = count + 1 end
+end
+assert(count == 1, 'personal launcher path missing or duplicated')
+require('personal').session_path()
+assert(os.getenv('PATH') == path, 'session path grows on reload')
+for _, executable in ipairs({'hyde-shell', 'dots-parallels-session'}) do
+    local file = assert(io.open(local_bin .. '/' .. executable, 'r'), executable .. ' not deployed')
+    file:close()
+end
+assert(hyde.config.start.systemd_share_picker:match('%f[%w]PATH%f[%W]'), 'service PATH not imported')
 local keys, counts = {}, {}
 for _, b in ipairs(bindings) do
     local key = b.scope .. ':' .. hyde.binds.canonicalize(b.combo)

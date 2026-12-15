@@ -22,8 +22,23 @@ with tempfile.TemporaryDirectory() as directory:
     d.deploy(home, state, False, runtime_only=True)
     for name in ('.local/state/hyde/python_env/bin/python', '.local/state/hyde/lua_env/share/lua/5.5/dkjson.lua'):
         path = home/name; path.parent.mkdir(parents=True, exist_ok=True); path.touch(); path.chmod(0o755)
+    # Installed gallery fixture: the overlay must not create or select themes.
+    theme_dir = home/'.config/hyde/themes/Catppuccin Mocha'
+    (theme_dir/'wallpapers').mkdir(parents=True)
+    (theme_dir/'hypr.theme').write_text('# fixture installed theme\n')
+    (theme_dir/'wallpapers/fixture.png').write_bytes(b'fixture image')
+    for relative in ('.local/lib/hyde/app2unit', '.local/bin/xdg-terminal-exec', '.local/lib/hyde/screenshot/grimblast'):
+        executable = home/relative
+        executable.parent.mkdir(parents=True, exist_ok=True)
+        executable.write_text('#!/bin/sh\nexit 0\n'); executable.chmod(0o755)
+    for relative in ('.config/hypr/shaders/disable.frag', '.config/hypr/themes/colors.conf', '.local/state/hyde/lua_state/colors.lua', '.local/state/hyde/lua_state/ui.lua'):
+        artifact = home/relative
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        artifact.write_text('fixture')
+    for relative in ('themes/Wallbash-Gtk/gtk-4.0/gtk.css', 'icons/Wallbash-Icon/media/muted-speaker.svg'):
+        shared=home/'.local/share'/relative;shared.parent.mkdir(parents=True,exist_ok=True);shared.write_text('fixture')
     for relative in ('.local/share/hypr/lua/hyde/path.lua', '.local/lib/hyde/luautils/global/state.lua',
-                     '.local/share/waybar/modules/cpu.jsonc', '.local/bin/hyde-shell'):
+                     '.local/share/waybar/modules/cpu.jsonc', '.local/bin/hyde-shell', '.local/lib/hyde/app2unit', '.local/bin/xdg-terminal-exec', '.config/hypr/shaders/disable.frag', '.local/state/hyde/lua_state/colors.lua', '.config/hyde/themes/Catppuccin Mocha/hypr.theme', '.local/share/themes/Wallbash-Gtk/gtk-4.0/gtk.css'):
         path = home/relative
         data, mode = path.read_bytes(), path.stat().st_mode
         path.unlink(); refused()
