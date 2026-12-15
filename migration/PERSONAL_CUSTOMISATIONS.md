@@ -55,3 +55,9 @@ The script stages configuration and libraries in a temporary directory. It invok
 The live Mojave Night wallpaper is retained from `origin/modernise/arm-hyprland` under `Wallpapers/` and deployed into `~/.local/share/wallpapers/`. Select it using the supported command in DEPLOYMENT.md after choosing Catppuccin Mocha. No machine-specific absolute wallpaper path is committed.
 
 Theme readiness and startup recovery are recorded in [THEME_REPAIR.md](THEME_REPAIR.md). Personal wallpaper.backend is `hyprpaper`; notification startup delegates to the existing SwayNC service. Personal Lua supplies the local launcher PATH for display-manager sessions. Missing supporting files are seeded without overwriting existing preferences.
+
+## Personal theme name and cursor
+
+The personal theme is **rimell**, derived at deployment from the installed standard Catppuccin Mocha assets. The standard gallery retains its original Mocha entry; rimell is the user's named variant with the Mojave wallpaper. `Scripts/personal/personal-theme.py` creates it atomically, preserves existing personal files, and manages explicit `$CURSOR_THEME = Bibata-Modern-Ice` and `$CURSOR_SIZE = 24` metadata with private backups. This is the recovered cursor family and compositor size. An omitted cursor field previously allowed the preceding theme's cursor to carry over, and the referenced Bibata asset was missing.
+
+Cursor assets now deploy to the XDG user icon directory without a duplicate privileged `/usr/local` installation. Selecting rimell updates the cursor through the normal theme-generation path; it does not force the same cursor on other themes. New full installations select rimell when no previous state exists. Updates preserve the current selection. Re-running the helper preserves custom theme content and applies the managed cursor fields.

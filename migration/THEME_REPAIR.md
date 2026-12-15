@@ -38,7 +38,7 @@ python3 Configs/.local/lib/hyde/pyutils/lua_env.py create
 
 deez="$HOME/.local/state/hyde/python_env/bin/deez"
 "$deez" --source "$PWD" --config Scripts/dots/hyde.toml dots --skip-git --deploy app2unit xdg-terminal-exec grimblast
-"$deez" --source "$PWD" --config Scripts/dots/archives.toml dots --skip-git --deploy icon-wallbash
+"$deez" --source "$PWD" --config Scripts/dots/archives.toml dots --skip-git --deploy icon-wallbash cursor-bibata-modern-ice
 "$deez" --source "$PWD" --config Scripts/dots/wallbash.toml dots --skip-git --deploy wallbash-gtk
 python3 Scripts/personal/seed-config.py
 ```
@@ -49,7 +49,8 @@ Import the desired theme through the supported importer rather than copying only
 export PATH="$HOME/.local/bin:$HOME/.local/lib/hyde:$PATH"
 hyde-shell theme.patch.sh 'Catppuccin Mocha' https://github.com/HyDE-Project/hyde-themes/tree/Catppuccin-Mocha --skipcaching false
 hyde-shell config --no-daemon
-hyde-shell theme.switch.sh -s 'Catppuccin Mocha'
+python3 Scripts/personal/personal-theme.py
+hyde-shell theme.switch.sh -s rimell
 hyde-shell wallpaper.sh --set "$HOME/.local/share/wallpapers/macos-mojave-night.jpg" --global
 hyde-shell reload
 python3 Scripts/personal/runtime.py
@@ -77,3 +78,7 @@ Open the theme selector with **SUPER+SHIFT+T** or `hyde-shell theme.select.sh`. 
 The repair initially started Waybar without `XDG_SESSION_DESKTOP`, creating `hyde-unknown-bar.service`. A later normal invocation used `hyde-Hyprland-bar.service`; upstream checked only the caller's unit name, so both could run. The legacy unknown service was stopped without restarting the session.
 
 Waybar now derives a consistent Hyprland unit identity from the compositor/session environment, defaults missing session information to this distribution's Hyprland identity, and checks for existing user Waybar processes even when systemd's expected unit is inactive. This also prevents duplicating a directly launched or legacy-managed bar. Runtime verification now requires exactly one user Waybar process. Regression coverage is `python3 Scripts/personal/test-waybar-singleton.py`; actual VM calls under missing, normal and differently cased desktop variables retained one process and one Waybar layer surface on Virtual-1.
+
+## rimell personal theme
+
+The user subsequently named the personal setup **rimell**. The named variant uses the installed Mocha resources and Mojave wallpaper while keeping the standard gallery separate. Explicit Bibata-Modern-Ice/24 metadata prevents cursor carryover when returning from another theme. The missing cursor pack was installed through the upstream cursor dot after removing its unnecessary duplicate system-wide tarball destination. Actual theme application verified the rimell selection, loaded Lua cursor values, GTK cursor values, installed cursor files and exactly one bar surface.

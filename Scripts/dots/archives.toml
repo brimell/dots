@@ -18,10 +18,8 @@ action = "sync"
 target_root = "${XDG_DATA_HOME}/icons/Bibata-Modern-Ice"
 paths = ["index.theme", "cursor.theme", "cursors"]
 
-[[cursor-bibata-modern-ice.files]]
-action = "tarball"
-target_root = "/usr/local/share/icons/Bibata-Modern-Ice"
-paths = ["index.theme", "cursor.theme", "cursors"]
+# The XDG user installation above serves the whole personal session.
+# Do not duplicate it under /usr/local or require sudo for cursor selection.
 
 [hyprcursor-bibata-modern-ice]
 version = "1.0.0"

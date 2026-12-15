@@ -4,6 +4,10 @@ root=$(cd -- "$(dirname -- "$0")/../.." && pwd)
 if [[ ${1:-} == --overlay || ${1:-} == --full ]]; then
  [[ $(uname -s) == Linux ]] || { echo "Deployment requires Linux; use --dry-run on other hosts" >&2; exit 1; }
 fi
+prefer_personal_theme=0
+if [[ ${1:-} == --full && ! -s ${XDG_STATE_HOME:-$HOME/.local/state}/hyde/staterc ]]; then
+ prefer_personal_theme=1
+fi
 case ${1:---help} in
  --dry-run) python3 "$root/Scripts/personal/deploy.py" --dry-run; exit ;;
  --overlay) python3 "$root/Scripts/personal/deploy.py" ;;
@@ -19,9 +23,13 @@ case ${1:---help} in
  *) echo "Usage: $0 --dry-run | --overlay | --full"; exit 2 ;;
 esac
 python3 "$root/Scripts/personal/seed-config.py"
+python3 "$root/Scripts/personal/personal-theme.py" --select-if-unset
 # Export the newly deployed TOML settings for shell tools immediately, including
 # the wallpaper backend. This is a one-shot parse, not a session restart.
 PATH="$HOME/.local/bin:$PATH" hyde-shell config --no-daemon
+if [[ $prefer_personal_theme == 1 ]]; then
+ PATH="$HOME/.local/bin:$PATH" hyde-shell theme.switch.sh -q -s rimell
+fi
 if command -v systemctl >/dev/null; then systemctl --user daemon-reload; fi
 if command -v flatpak >/dev/null; then
  flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo

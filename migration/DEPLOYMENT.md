@@ -91,7 +91,7 @@ hyde-shell wallpaper.sh --set "$HOME/.local/share/wallpapers/macos-mojave-night.
 hyde-shell theme.select.sh
 ```
 
-Select Catppuccin Mocha in the theme selector if not already active; the full installer includes it through `Scripts/themepatcher.lst`. Theme switching intentionally updates palettes and may select its own wallpaper, so select the Mojave image after the desired theme.
+Select rimell in the theme selector for the personal setup; the installer derives it from the standard Mocha assets imported through `Scripts/themepatcher.lst`. Theme switching intentionally updates palettes and may select its own wallpaper, so select the Mojave image after the desired theme.
 
 The script prints manual checks for submaps, all bar controls, clipboard in both directions, window resizing, idle lock, theme/wallpaper/workflow changes, reload and fresh login. Complete those before merging into main. Review `configerrors` text even if its exit status is zero. Verify pointer sensitivity 0.4, adaptive acceleration and natural scrolling; invisible active borders and muted inactive borders must persist after each appearance change.
 

@@ -4,6 +4,8 @@ This is brimell/dots, based on official HyDE stable master, with personal deskto
 
 Start with [deployment](migration/DEPLOYMENT.md) and [rollback](migration/ROLLBACK.md). Read [status and verification](migration/STATUS.md), [personal customisations](migration/PERSONAL_CUSTOMISATIONS.md) and [upstream changes](migration/UPSTREAM_CHANGES.md).
 
+The personal theme is **rimell**, using the Mocha palette, Mojave wallpaper and explicit Bibata-Modern-Ice cursor settings.
+
 Personal Hyprland Lua lives in `Configs/.config/hypr/personal*.lua`; Waybar layouts and matching styles are under `.config/waybar/`. `personal/bin` and `personal/systemd` hold hardware integration; `Scripts/personal` extends deployment without replacing the upstream installer. Upstream runtime libraries and manifests retain their naming. Required upstream edits are recorded in the migration status. Add personal settings to these user files and extend the explicit deployment list when adding a file.
 
 Installation targets Arch x86_64 and Arch Linux ARM aarch64. Run `Scripts/personal/install.sh --dry-run` first. `--full` checks dependencies, runs the upstream installer and applies the personal overlay; `--overlay` only applies personal settings and installs the browser. Read the deployment prerequisites before either action. Parallels Tools come from the matching Parallels ISO, not an assumed AUR binary.
