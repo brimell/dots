@@ -63,3 +63,11 @@ sh Scripts/migrations/v26.10.1.sh
 ```
 
 Ordinary installations should use the corrected personal full installer. A clean Arch installation and all interactive paths are not implied by targeted repair tests.
+
+## Standard theme collection
+
+The follow-up gallery deployment installed and validated every entry in `Scripts/themepatcher.lst`: Catppuccin Mocha, Catppuccin Latte, Rosé Pine, Tokyo Night, Material Sakura, Graphite Mono, Decay Green, Edge Runner, Frosted Glass, Gruvbox Retro, Synth Wave and Nordic Blue. The earlier targeted repair had imported only Mocha; the remaining defaults had been skipped by the original failed installer.
+
+All twelve theme definitions, wallpaper sets and referenced assets passed the readiness checker without selecting them. Selector previews were generated through the upstream wallpaper cache. The saved active state and Mocha's Mojave wallpaper link were checked unchanged after import. The collection is deployed as user assets outside Git; the repository retains the upstream import manifest rather than duplicating gallery archives.
+
+Open the theme selector with **SUPER+SHIFT+T** or `hyde-shell theme.select.sh`. This collection is the standard bundled list, not every optional theme in the larger online gallery. Full installations use this list; the overlay readiness gate deliberately permits a smaller usable selection for users who choose one.
