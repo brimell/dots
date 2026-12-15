@@ -17,7 +17,8 @@ assert_option() {
 }
 assert_option input:sensitivity '.float == 0.4'
 assert_option input:accel_profile '.str == "adaptive"'
-assert_option input:natural_scroll '.bool == true'
+assert_option input:natural_scroll '.bool == false'
+assert_option input:touchpad:natural_scroll '.bool == false'
 assert_option general:col.active_border '.gradient == "0 0deg"'
 assert_option general:col.inactive_border '.gradient == "55343b46 0deg"'
 # Emergency mode can report empty configerrors while registering only fallback binds.

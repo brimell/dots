@@ -14,7 +14,7 @@ Remotes: origin = brimell/dots; upstream = prasanthrangan/hyprdots (deprecated);
 
 * Current HyDE runtime architecture, libraries, manifests and versioned migrations.
 * Personal live Lua navigation/submaps, floating rules, workspace rules, animations, Steam-aware close, scratchpad, application shortcuts and legacy compatible defaults. Missing kblight.py replaced with explicit brightnessctl LED discovery and unsupported-hardware errors.
-* Exact recovered inactive border `rgba(343B4655)`, transparent active border, 0.4 adaptive pointer and natural scrolling. Personal final policy runs after workflows; SUPER+L manual lock removed, navigation L retained.
+* Exact recovered inactive border `rgba(343B4655)`, transparent active border, 0.4 adaptive pointer and natural scrolling disabled globally and for touchpads (latest user request). Personal final policy runs after workflows; SUPER+L manual lock removed, navigation L retained.
 * Live Waybar layout and styling plus converted legacy alternatives, upstream selectors, notification controls, clipboard history and empty tray styling fix.
 * Flatpak Vivaldi browser/MIME defaults and hardened interface importer, versioned forest image; no Sync data or profile databases committed.
 * Native Wayland Parallels prlcc settings, environment detection, display bridge, current scale and single virtual-output guards. Generic desktop is not assigned invented physical monitor values.
@@ -39,3 +39,5 @@ The repair verified a real Hyprland reload, installed runtime and registered bin
 Full system rollback uses the Parallels snapshot. Per-file overlay rollback deliberately does not uninstall packages or undo upstream system service actions. Keep backups private.
 
 Personal theme naming: the active personal setup is now `rimell`, with explicit recovered Bibata-Modern-Ice cursor metadata at size 24. Both compositor and GTK state were verified after applying it, with one Waybar layer. See PERSONAL_CUSTOMISATIONS.md for the deployment helper and cursor asset handling.
+
+Scrolling direction was inverted at the user’s request after the rimell/cursor changes. Live `input:natural_scroll` and `input:touchpad:natural_scroll` both reported false after reload; the runtime checker passed. The VM entered stopping state before the subsequent isolated compositor fixture could run, so that additional fixture was not claimed for this final boolean-only change. Local Lua syntax validation passed.
