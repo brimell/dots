@@ -1,3 +1,21 @@
+# Personal HyDE distribution
+
+This is brimell/dots, based on official HyDE stable master, with personal desktop settings and Arch Linux ARM / Parallels integration. `main` remains the original Hyprdots configuration; `migration/hyde` is the development migration. It has not been deployed or verified in a live HyDE session.
+
+Start with [deployment](migration/DEPLOYMENT.md) and [rollback](migration/ROLLBACK.md). Read [status and verification](migration/STATUS.md), [personal customisations](migration/PERSONAL_CUSTOMISATIONS.md) and [upstream changes](migration/UPSTREAM_CHANGES.md).
+
+Personal Hyprland Lua lives in `Configs/.config/hypr/personal*.lua`; Waybar layouts and matching styles are under `.config/waybar/`. `personal/bin` and `personal/systemd` hold hardware integration; `Scripts/personal` extends deployment without replacing the upstream installer. Upstream runtime libraries and manifests retain their naming. Required upstream edits are recorded in the migration status. Add personal settings to these user files and extend the explicit deployment list when adding a file.
+
+Installation targets Arch x86_64 and Arch Linux ARM aarch64. Run `Scripts/personal/install.sh --dry-run` first. `--full` checks dependencies, runs the upstream installer and applies the personal overlay; `--overlay` only applies personal settings and installs the browser. Read the deployment prerequisites before either action. Parallels Tools come from the matching Parallels ISO, not an assumed AUR binary.
+
+For local format validation, create an isolated Python 3.11+ environment with `json5`, then run `python migration/validate-tree.py` with Lua `luac` and Bash 5 on PATH. Run the integration checks under `migration/tests`. Linux runtime verification is separate.
+
+For upstream updates, start from a clean migration checkout and run `bash migration/prepare-update.sh`. It fetches `hyde/master`, prepares a dated update branch and merge, and runs format validation. Review conflicts, release notes and personal API compatibility, run integration checks, commit and push the update branch, then test in a VM snapshot before merging or deploying. The script never deploys changes. Keep `origin` pointing at your fork, `upstream` at deprecated Hyprdots, and `hyde` at official HyDE.
+
+The upstream README follows for reference. Its generic installation commands do not apply the personal overlay; use the migration deployment instructions above for this distribution.
+
+---
+
 <div align = center>
   
 <a href="https://discord.gg/AYbJ9MJez7">
