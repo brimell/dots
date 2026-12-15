@@ -11,6 +11,9 @@ APP_ID="com.vivaldi.Vivaldi"
 PROFILE="$HOME/.var/app/$APP_ID/config/vivaldi/Default"
 PREFS="$PROFILE/Preferences"
 
+# Preferences must not be edited while Vivaldi is running.
+flatpak kill "$APP_ID" >/dev/null 2>&1 || true
+
 if ! command -v flatpak >/dev/null 2>&1 || ! flatpak info "$APP_ID" >/dev/null 2>&1; then
   echo "Expected Flatpak Vivaldi ($APP_ID) was not found." >&2
   exit 1
