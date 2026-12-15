@@ -12,7 +12,7 @@ case ${1:---help} in
    python3 "$root/Scripts/personal/packages.py"
    # Use a source AUR helper on ARM; never install an x86-only helper binary.
    export getAur=yay
-   bash "$root/Scripts/install.sh" -irsn
+   bash "$root/Scripts/install.sh" --install --restore --services --no-nvidia
    python3 "$root/Scripts/personal/deploy.py"
    ;;
  *) echo "Usage: $0 --dry-run | --overlay | --full"; exit 2 ;;

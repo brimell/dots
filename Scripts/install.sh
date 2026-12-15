@@ -58,15 +58,15 @@ Common combinations:
     ./install.sh              # Full installation (default)
     ./install.sh -p           # Pre-install only (run first if restore fails)
     ./install.sh -r           # Restore configs and dotfiles only
-    ./install.sh -irs         # Install, restore, and services
-    ./install.sh -irsn       # Full install without nvidia
+    ./install.sh -i -r -s    # Install, restore, and services
+    ./install.sh -i -r -s -n # Full install without nvidia
 
 NOTE:
     If restore fails with "deez-dots not found", run: ./install.sh -p
     The -p flag sets up Python environment and deez-dots
 
 EOF
-	exit 0
+	exit "${1:-0}"
 }
 
 operations=()
@@ -119,8 +119,8 @@ while [[ $# -gt 0 ]]; do
 		show_help
 		;;
 	*)
-		echo "Unknown option: $1"
-		show_help
+		echo "Unknown option: $1" >&2
+		show_help 2
 		;;
 	esac
 done
@@ -161,7 +161,7 @@ if has_operation "pre"; then
 EOF
 
 	"${installDir}/install_pre.sh"
-	exit 0
+	exit $?
 fi
 
 # Both branches below run out of the Python environment, and the revisions they

@@ -43,7 +43,7 @@ A clean supported system requires upstream deployment before the personal overla
 bash Scripts/personal/install.sh --full
 ```
 
-This invokes upstream's `Scripts/install.sh -irsn` (packages, restore, services, no NVIDIA), then the personal overlay. The upstream installer can prompt and reload the compositor. Run from a TTY and log out of the old graphical session first. On physical NVIDIA installations use upstream's documented installer options instead of this no-NVIDIA convenience wrapper, then apply the overlay.
+This invokes upstream's `Scripts/install.sh --install --restore --services --no-nvidia` (packages, restore, services, no NVIDIA), then the personal overlay. The upstream installer can prompt and reload the compositor. Run from a TTY and log out of the old graphical session first. On physical NVIDIA installations use upstream's documented installer options instead of this no-NVIDIA convenience wrapper, then apply the overlay.
 
 When the current upstream HyDE files and dependencies are already installed:
 
@@ -98,3 +98,20 @@ The script prints manual checks for submaps, all bar controls, clipboard in both
 ## Subsequent upstream updates
 
 Commit local changes, then run `bash Scripts/personal/update.sh`. It fetches `hyde/master`, creates an update branch, prepares a conventional merge and runs format validation. Review upstream API changes, personal precedence and package availability; update the migration report, commit and test in Linux before deploying. It never deploys an update. Reapply the personal overlay after upstream restoration because upstream correctly preserves existing user files.
+
+## Incomplete runtime recovery
+
+An overlay now refuses to replace personal settings until every required runtime file, environment, and candidate Lua import has passed preflight. Do not work around this by copying a single loader or path.lua. See [the repaired installation failure](INSTALLER_FAILURE.md). A controlled repair can restore the complete runtime without modifying personal configuration:
+
+```sh
+bash Scripts/personal/backup.sh
+python3 Scripts/personal/deploy.py --runtime-only
+python3 Configs/.local/lib/hyde/pyutils/python_env.py create
+"$HOME/.local/state/hyde/python_env/bin/python" Configs/.local/lib/hyde/pyutils/python_env.py sync
+python3 Configs/.local/lib/hyde/pyutils/lua_env.py create
+python3 Scripts/personal/runtime.py
+hyprctl reload
+bash Scripts/personal/runtime-check.sh
+```
+
+Install the dependencies reported by upstream first (including uv/LuaRocks and their build requirements). These commands do not install missing system packages or theme archives. Runtime repair creates a private per-file rollback manifest. Existing desktop settings are preserved. Resolve legacy duplicate display bridge services before starting the new DBus service. A successful `configerrors` check alone cannot identify emergency fallback: the runtime checker also inspects bindings and submaps.

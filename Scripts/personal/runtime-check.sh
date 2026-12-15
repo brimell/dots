@@ -19,6 +19,21 @@ assert_option input:accel_profile '.str == "adaptive"'
 assert_option input:natural_scroll '.bool == true'
 assert_option general:col.active_border '.gradient == "0 0deg"'
 assert_option general:col.inactive_border '.gradient == "55343b46 0deg"'
+# Emergency mode can report empty configerrors while registering only fallback binds.
+# Assert the registered configuration, including user submaps, without executing binds.
+binds=$(hyprctl -j binds) || { echo 'FAIL: could not query keybindings'; failed=$((failed+1)); binds='[]'; }
+assert_binds() {
+ if ! jq -e "$1" <<<"$binds" >/dev/null; then
+  echo "FAIL: keybinding check: $2"; failed=$((failed+1))
+ fi
+}
+assert_binds 'length > 20' 'emergency or incomplete binding set'
+assert_binds 'any(.[]; .submap == "" and .modmask == 64 and (.key | ascii_upcase) == "B")' 'SUPER+B browser'
+assert_binds 'all(.[]; (.submap != "" or .modmask != 64 or (.key | ascii_upcase) != "L"))' 'SUPER+L lock must be absent'
+for submap in service apps window; do
+ assert_binds "any(.[]; .submap == \"$submap\")" "missing $submap submap"
+done
+check hyprctl eval 'assert(hyde and hyde.config and hyde.config.app.browser == "flatpak run com.vivaldi.Vivaldi", "personal browser TOML was not loaded")'
 check hyprctl -j binds
 check hyprctl -j monitors
 check hyprctl -j devices
@@ -32,9 +47,18 @@ for mime in x-scheme-handler/http x-scheme-handler/https text/html application/x
  actual=$(xdg-mime query default "$mime")
  [[ $actual == com.vivaldi.Vivaldi.desktop ]] || { echo "Wrong MIME $mime: $actual"; failed=$((failed+1)); }
 done
-for command in hyde-shell hyprctl waybar rofi cliphist wl-copy wl-paste flatpak jq lua luarocks; do
- command -v "$command" || failed=$((failed+1))
+for command in hyde-shell hyprctl waybar rofi cliphist wl-copy wl-paste flatpak jq lua luarocks uv hyq; do
+ command -v "$command" || { echo "FAIL: missing runtime command $command"; failed=$((failed+1)); }
 done
+if command -v hyq >/dev/null; then
+ help=$(hyq --help 2>&1)
+ [[ $help == *--dump* ]] || { echo 'FAIL: hyq lacks --dump; rebuild current hyprquery-git from source'; failed=$((failed+1)); }
+fi
+state=${XDG_STATE_HOME:-$HOME/.local/state}/hyde
+for executable in "$state/python_env/bin/python" "$state/python_env/bin/pypr"; do
+ [[ -x $executable ]] || { echo "FAIL: missing managed executable $executable"; failed=$((failed+1)); }
+done
+[[ -d $state/lua_env ]] || { echo 'FAIL: missing managed Lua environment; run hyde-shell luainit'; failed=$((failed+1)); }
 if systemd-detect-virt | grep -qx parallels; then
  check pgrep -a prlcc
  check systemctl --user status dots-parallels-display.service --no-pager

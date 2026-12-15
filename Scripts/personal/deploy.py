@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Deploy reviewed personal files with an exact per-file rollback manifest."""
-import argparse, datetime, json, os, pathlib, shutil
+import argparse, datetime, json, os, pathlib, shutil, tempfile
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import runtime
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 def files():
@@ -23,8 +26,19 @@ def files():
     for source in sorted((ROOT / 'personal/systemd').glob('*')):
         if source.is_file(): yield source, pathlib.Path('.config/systemd/user') / source.name
 
-def deploy(home, state, dry):
-    plan = [(s, r) for s, r in files() if not (home/r).is_file() or s.read_bytes() != (home/r).read_bytes()]
+def deploy(home, state, dry, runtime_only=False):
+    if not dry and not runtime_only:
+        runtime.check(home)
+        runtime.verify_candidate(home)
+    for variable, relative in [('XDG_CONFIG_HOME', '.config'), ('XDG_DATA_HOME', '.local/share'), ('XDG_STATE_HOME', '.local/state')]:
+        configured = os.environ.get(variable)
+        if configured and pathlib.Path(configured) != home/relative:
+            raise RuntimeError(f'{variable}={configured} differs from this deployment target {home/relative}; refusing mixed installation paths')
+    candidates = runtime.files() if runtime_only else files()
+    plan = [(s, r) for s, r in candidates if not (home/r).is_file() or s.read_bytes() != (home/r).read_bytes()
+            or ((s.stat().st_mode & 0o111) and not os.access(home/r, os.X_OK))]
+    # Loader entry points are committed last, after every dependency/helper.
+    plan.sort(key=lambda pair: pair[1] in {pathlib.Path('.local/share/hypr/hyde.lua'), pathlib.Path('.config/hypr/hyprland.lua')})
     for _, rel in plan: print('deploy', rel)
     if dry or not plan: return None
     backup = state / datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
@@ -40,13 +54,22 @@ def deploy(home, state, dry):
             shutil.copy2(target, backup/rel)
         entries.append(entry)
     (backup/'manifest.json').write_text(json.dumps(entries, indent=2))
-    for source, rel in plan:
-        target = home / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if target.is_symlink(): target.unlink()
-        temporary = target.with_name(target.name + '.dots-new')
-        shutil.copy2(source, temporary)
-        temporary.replace(target)
+    try:
+        for source, rel in plan:
+            target = home / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.is_symlink(): target.unlink()
+            descriptor, name = tempfile.mkstemp(prefix='.' + target.name + '.dots-', dir=target.parent)
+            os.close(descriptor)
+            temporary = pathlib.Path(name)
+            try:
+                shutil.copy2(source, temporary)
+                temporary.replace(target)
+            finally:
+                temporary.unlink(missing_ok=True)
+    except Exception:
+        rollback(home, backup)
+        raise
     print('ROLLBACK:', backup)
     return backup
 
@@ -65,7 +88,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--home', type=pathlib.Path, default=pathlib.Path.home())
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--runtime-only', action='store_true', help='Repair complete runtime trees with backups; preserve all user config')
     parser.add_argument('--rollback', type=pathlib.Path)
     args = parser.parse_args()
     if args.rollback: rollback(args.home, args.rollback)
-    else: deploy(args.home, args.home/'.local/state/dots/backups', args.dry_run)
+    else: deploy(args.home, args.home/'.local/state/dots/backups', args.dry_run, args.runtime_only)

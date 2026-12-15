@@ -1,5 +1,7 @@
 # Migration status — 2026-12-15
 
+The initial deployment failed because a combined installer option returned a false success; see [failure diagnosis and verified repair](INSTALLER_FAILURE.md). That mechanism is now fixed, and the running VM has recovered through a reload with 255 bindings and zero automated runtime-check failures. Interactive checks remain outstanding.
+
 Implementation completed on `migration/hyde`, based on official stable HyDE `cc824554` (v26.11.12). This branch is intended for staged deployment and runtime acceptance. It is not production verified and must not be merged into main until those checks succeed.
 
 ## Recovery and history
@@ -32,6 +34,6 @@ The VM was inspected read-only using Parallels. Current live configerrors was em
 
 ## Runtime acceptance still required
 
-No full package installation, real graphical login with migrated files, theme regeneration cycle, clipboard transfer, interactive resizing, visual tray rendering or idle-lock cycle was executed. Run the commands in DEPLOYMENT.md and runtime-check.sh, including each manual check. Check application availability (code/thunar and optional tray applications), glyph fonts, installed Catppuccin gallery assets, GTK/Qt/Rofi/Hyprlock/notifications and Vivaldi launch/export after Flatpak installation. Vivaldi UI theme archive import needs the private source archive and documented browser interaction. AUR build success and Parallels Tools/kernel compatibility remain system-dependent. Use ROLLBACK.md from a TTY or snapshot if session startup fails.
+The repair verified a real Hyprland reload, installed runtime and registered bindings. Full clean installation, fresh graphical login, theme regeneration cycle, clipboard transfer, interactive resizing, visual tray rendering and idle-lock cycle remain unverified. Run the commands in DEPLOYMENT.md and runtime-check.sh, including each manual check. Check application availability (code/thunar and optional tray applications), glyph fonts, installed Catppuccin gallery assets, GTK/Qt/Rofi/Hyprlock/notifications and Vivaldi launch/export after Flatpak installation. Vivaldi UI theme archive import needs the private source archive and documented browser interaction. AUR build success and Parallels Tools/kernel compatibility remain system-dependent. Use ROLLBACK.md from a TTY or snapshot if session startup fails.
 
 Full system rollback uses the Parallels snapshot. Per-file overlay rollback deliberately does not uninstall packages or undo upstream system service actions. Keep backups private.
