@@ -21,6 +21,14 @@ if [[ -z "$BACKGROUND_IMAGE" ]]; then
   done
 fi
 
+if [[ -z "$BACKGROUND_IMAGE" ]] && command -v curl >/dev/null 2>&1; then
+  cached_image="$HOME/.cache/vivaldi-dotfiles/forest.jpg"
+  mkdir -p "$(dirname "$cached_image")"
+  if curl -fsSL "https://raw.githubusercontent.com/brimell/dots/main/Configs/Vivaldi/forest.jpg" -o "$cached_image"; then
+    BACKGROUND_IMAGE="$cached_image"
+  fi
+fi
+
 APP_ID="com.vivaldi.Vivaldi"
 PROFILE="$HOME/.var/app/$APP_ID/config/vivaldi/Default"
 PREFS="$PROFILE/Preferences"
@@ -219,7 +227,7 @@ theme["defaultBackground"] = image.name
 theme["backgroundPosition"] = "stretch"
 
 with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as z:
-    z.writestr("theme.json", json.dumps(theme, ensure_ascii=False, indent=2) + "\\n")
+    z.writestr("settings.json", json.dumps(theme, ensure_ascii=False, indent=2) + "\n")
     z.write(image, image.name)
 
 print(f"Created complete theme package: {output}")
