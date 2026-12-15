@@ -169,10 +169,6 @@
     "COMMAND_FOCUS_SEARCHFIELD": [
       "ctrl+k"
     ],
-    "COMMAND_FULLSCREEN": [
-      "ctrl+ctrl+f",
-      "f10"
-    ],
     "COMMAND_NEW_PRIVATE_WINDOW": [
       "shift+ctrl+n"
     ],
@@ -323,6 +319,9 @@
     ],
     "COMMAND_WORKSPACE_SWITCH_9": [
       "ctrl+shift+9"
+    ],
+    "COMMAND_FULLSCREEN": [
+      "f10"
     ]
   }
 }
