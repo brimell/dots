@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "source": "Sanitised from the macOS Vivaldi profile; Meta modifiers converted to Ctrl for Linux.",
+  "theme": {
+    "name": "Dark (modified)",
+    "id": "Dark-user-copy",
+    "colors": {
+      "accent": "#ffffff",
+      "background": "#000000",
+      "foreground": "#d3d9e3",
+      "highlight": "#6590fd",
+      "window": "#1D1E21"
+    },
+    "radius": 6,
+    "blur": 3,
+    "transparency_tabs": true,
+    "transparency_tab_bar": false,
+    "simple_scrollbar": true,
+    "schedule": {
+      "enabled": true,
+      "dark": "Dark-user-copy",
+      "light": "Vivaldi1"
+    },
+    "note": "The custom background image is stored separately in the Mac profile and was not present in the supplied archive."
+  },
+  "appearance": {
+    "density": true,
+    "disable_title_bar": true,
+    "range_buttons": false
+  },
+  "toolbars": {
+    "navigation": [
+      "Back",
+      "Forward",
+      "Reload",
+      "AddressField",
+      "Spacer",
+      "Extensions",
+      "PanelToggle"
+    ],
+    "panel": [
+      "PanelBookmarks",
+      "PanelDownloads",
+      "PanelHistory",
+      "PanelNotes",
+      "PanelTranslate",
+      "PanelWindow",
+      "PanelReadingList",
+      "Divider",
+      "PanelMail",
+      "PanelContacts",
+      "PanelCalendar",
+      "PanelTasks",
+      "PanelFeeds",
+      "PanelWeb",
+      "FlexibleSpacer"
+    ],
+    "tabbar_after": [
+      "NewTab",
+      "FlexibleSpacer",
+      "UpdateButton",
+      "TabButton",
+      "AccountButton"
+    ],
+    "tabbar_before": []
+  },
+  "layout": {
+    "address_bar": "top",
+    "tab_bar": "left",
+    "panel": "right",
+    "status_bar": "off",
+    "auto_hide": true,
+    "auto_hide_elements": [
+      "addressBar",
+      "statusBar"
+    ],
+    "tab_stacks": "substrip",
+    "density": true
+  },
+  "panels": {
+    "position": "right",
+    "show_close_button": true,
+    "show_folder_badge": true,
+    "show_toggle": false,
+    "widths": {
+      "PanelBookmarks": 299,
+      "PanelDownloads": 408
+    }
+  },
+  "address_bar": {
+    "position": 0,
+    "show_full_url": true,
+    "bookmarks_boosted": false,
+    "suggestions_enabled": true
+  },
+  "tabs": {
+    "confirm_closing_tabs": false,
+    "open_new_in_background": true,
+    "thumbnails": false,
+    "visible": true,
+    "stacking": {
+      "auto_expand": true,
+      "mode": 0,
+      "prefer_dotted": true
+    }
+  },
+  "auto_hide": {
+    "enabled": true,
+    "address_bar": false,
+    "bookmarks_bar": false,
+    "panel": false,
+    "status_bar": true,
+    "tab_bar": false
+  },
+  "menu": {
+    "compact": false
+  },
+  "keyboard_shortcuts_linux": {
+    "COMMAND_ADD_BOOKMARK": [
+      "ctrl+d"
+    ],
+    "COMMAND_CLIPBOARD_COPY": [
+      "ctrl+c"
+    ],
+    "COMMAND_CLIPBOARD_CUT": [
+      "ctrl+x"
+    ],
+    "COMMAND_CLIPBOARD_PASTE": [
+      "ctrl+v"
+    ],
+    "COMMAND_CLIPBOARD_PASTE_AS_PLAIN_TEXT": [
+      "alt+shift+ctrl+v"
+    ],
+    "COMMAND_CLIPBOARD_SELECT_ALL": [
+      "ctrl+a"
+    ],
+    "COMMAND_CLIPBOARD_UNDO": [
+      "ctrl+z"
+    ],
+    "COMMAND_CLIPBOARD_REDO": [
+      "shift+ctrl+z"
+    ],
+    "COMMAND_CLOSE_TAB": [
+      "ctrl+w"
+    ],
+    "COMMAND_CLOSE_WINDOW": [
+      "shift+ctrl+w"
+    ],
+    "COMMAND_DEVELOPER_TOOLS": [
+      "alt+ctrl+i",
+      "f12"
+    ],
+    "COMMAND_FIND_IN_PAGE": [
+      "ctrl+f",
+      "."
+    ],
+    "COMMAND_FIND_NEXT_IN_PAGE": [
+      "f3",
+      "ctrl+g"
+    ],
+    "COMMAND_FIND_PREVIOUS_IN_PAGE": [
+      "shift+f3",
+      "shift+ctrl+g"
+    ],
+    "COMMAND_FOCUS_ADDRESSFIELD": [
+      "ctrl+l",
+      "f8"
+    ],
+    "COMMAND_FOCUS_SEARCHFIELD": [
+      "ctrl+k"
+    ],
+    "COMMAND_FULLSCREEN": [
+      "ctrl+ctrl+f",
+      "f10"
+    ],
+    "COMMAND_NEW_PRIVATE_WINDOW": [
+      "shift+ctrl+n"
+    ],
+    "COMMAND_NEW_TAB": [
+      "ctrl+t"
+    ],
+    "COMMAND_NEW_WINDOW": [
+      "ctrl+n"
+    ],
+    "COMMAND_OPEN_PAGE": [
+      "ctrl+o"
+    ],
+    "COMMAND_PAGE_BACK": [
+      "backspace",
+      "ctrl+left",
+      "z"
+    ],
+    "COMMAND_PAGE_FORWARD": [
+      "ctrl+right",
+      "x"
+    ],
+    "COMMAND_PAGE_REFRESH": [
+      "ctrl+r",
+      "f5"
+    ],
+    "COMMAND_PAGE_RELOAD_NOCACHE": [
+      "shift+ctrl+r",
+      "ctrl+f5"
+    ],
+    "COMMAND_PRINT_PAGE": [
+      "ctrl+p"
+    ],
+    "COMMAND_SAVE_PAGE": [
+      "ctrl+s"
+    ],
+    "COMMAND_SHOW_BOOKMARK_PANEL": [
+      "alt+ctrl+b"
+    ],
+    "COMMAND_SHOW_DOWNLOADS_PANEL": [
+      "alt+ctrl+l"
+    ],
+    "COMMAND_SHOW_HISTORY": [
+      "ctrl+y"
+    ],
+    "COMMAND_SHOW_HISTORY_PANEL": [
+      "alt+ctrl+y"
+    ],
+    "COMMAND_SHOW_HOMEPAGE": [
+      "shift+ctrl+h"
+    ],
+    "COMMAND_SHOW_KEYBOARDSHORTCUTS": [
+      "ctrl+f1"
+    ],
+    "COMMAND_SHOW_MAIL_PANEL": [
+      "alt+ctrl+m"
+    ],
+    "COMMAND_SHOW_NOTES_PANEL": [
+      "alt+ctrl+n"
+    ],
+    "COMMAND_SHOW_QUICK_COMMANDS": [
+      "ctrl+e",
+      "f2"
+    ],
+    "COMMAND_SHOW_SETTINGS": [
+      "ctrl+,"
+    ],
+    "COMMAND_TAB_REOPEN_RECENTLY_CLOSED": [
+      "shift+ctrl+t",
+      "ctrl+z"
+    ],
+    "COMMAND_TAB_STACK_TILE_GRID": [
+      "ctrl+f7"
+    ],
+    "COMMAND_TAB_STACK_TILE_HORIZONTAL": [
+      "ctrl+f8"
+    ],
+    "COMMAND_TAB_STACK_TILE_VERTICAL": [
+      "ctrl+f9"
+    ],
+    "COMMAND_TAB_SWITCH_1": [
+      "ctrl+1"
+    ],
+    "COMMAND_TAB_SWITCH_2": [
+      "ctrl+2"
+    ],
+    "COMMAND_TAB_SWITCH_3": [
+      "ctrl+3"
+    ],
+    "COMMAND_TAB_SWITCH_4": [
+      "ctrl+4"
+    ],
+    "COMMAND_TAB_SWITCH_5": [
+      "ctrl+5"
+    ],
+    "COMMAND_TAB_SWITCH_6": [
+      "ctrl+6"
+    ],
+    "COMMAND_TAB_SWITCH_7": [
+      "ctrl+7"
+    ],
+    "COMMAND_TAB_SWITCH_8": [
+      "ctrl+8"
+    ],
+    "COMMAND_TAB_SWITCH_LAST": [
+      "ctrl+9"
+    ],
+    "COMMAND_TAB_SWITCH_BACK_SETTING": [
+      "ctrl+shift+tab",
+      "alt+ctrl+left"
+    ],
+    "COMMAND_TAB_SWITCH_FORWARD_SETTING": [
+      "ctrl+tab",
+      "alt+ctrl+right"
+    ],
+    "COMMAND_TAB_VIEW_PAGE_SOURCE": [
+      "ctrl+u"
+    ],
+    "COMMAND_TASK_MANAGER": [
+      "shift+esc"
+    ],
+    "COMMAND_TOGGLE_PANEL": [
+      "alt+ctrl+p",
+      "f4"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_1": [
+      "ctrl+shift+1"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_2": [
+      "ctrl+shift+2"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_3": [
+      "ctrl+shift+3"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_4": [
+      "ctrl+shift+4"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_5": [
+      "ctrl+shift+5"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_6": [
+      "ctrl+shift+6"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_7": [
+      "ctrl+shift+7"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_8": [
+      "ctrl+shift+8"
+    ],
+    "COMMAND_WORKSPACE_SWITCH_9": [
+      "ctrl+shift+9"
+    ]
+  }
+}
