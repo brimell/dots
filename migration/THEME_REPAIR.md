@@ -71,3 +71,9 @@ The follow-up gallery deployment installed and validated every entry in `Scripts
 All twelve theme definitions, wallpaper sets and referenced assets passed the readiness checker without selecting them. Selector previews were generated through the upstream wallpaper cache. The saved active state and Mocha's Mojave wallpaper link were checked unchanged after import. The collection is deployed as user assets outside Git; the repository retains the upstream import manifest rather than duplicating gallery archives.
 
 Open the theme selector with **SUPER+SHIFT+T** or `hyde-shell theme.select.sh`. This collection is the standard bundled list, not every optional theme in the larger online gallery. Full installations use this list; the overlay readiness gate deliberately permits a smaller usable selection for users who choose one.
+
+## Duplicate bar correction
+
+The repair initially started Waybar without `XDG_SESSION_DESKTOP`, creating `hyde-unknown-bar.service`. A later normal invocation used `hyde-Hyprland-bar.service`; upstream checked only the caller's unit name, so both could run. The legacy unknown service was stopped without restarting the session.
+
+Waybar now derives a consistent Hyprland unit identity from the compositor/session environment, defaults missing session information to this distribution's Hyprland identity, and checks for existing user Waybar processes even when systemd's expected unit is inactive. This also prevents duplicating a directly launched or legacy-managed bar. Runtime verification now requires exactly one user Waybar process. Regression coverage is `python3 Scripts/personal/test-waybar-singleton.py`; actual VM calls under missing, normal and differently cased desktop variables retained one process and one Waybar layer surface on Virtual-1.

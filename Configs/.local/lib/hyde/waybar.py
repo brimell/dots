@@ -77,7 +77,19 @@ INCLUDES_DIRS = [
 CONFIG_JSONC = Path(os.path.join(str(xdg_config_home()), "waybar", "config.jsonc"))
 STATE_FILE = Path(os.path.join(str(xdg_state_home()), "hyde", "staterc"))
 HYDE_CONFIG = Path(os.path.join(str(xdg_state_home()), "hyde", "config"))
-UNIT_NAME = f"hyde-{os.environ.get('XDG_SESSION_DESKTOP', 'unknown')}-bar.service"
+def bar_unit_name(environment):
+    # Repair/TTY commands may omit XDG_SESSION_DESKTOP. They must address the
+    # same unit as Hyprland's startup and reload hooks, rather than "unknown".
+    desktop = environment.get("XDG_SESSION_DESKTOP") or environment.get("XDG_CURRENT_DESKTOP") or "Hyprland"
+    if environment.get("HYPRLAND_INSTANCE_SIGNATURE") or any(
+        part.lower().removesuffix(".desktop") == "hyprland"
+        for value in (desktop, environment.get("XDG_CURRENT_DESKTOP", "")) for part in value.split(":")
+    ):
+        desktop = "Hyprland"
+    return f"hyde-{desktop}-bar.service"
+
+
+UNIT_NAME = bar_unit_name(os.environ)
 
 
 def source_env_file(filepath):
@@ -704,17 +716,18 @@ def is_waybar_running_for_current_user():
                 return True
         except Exception as e:
             logger.error(f"Error checking Waybar systemd status: {e}")
-    else:
-        try:
-            result = subprocess.run(
-                ["pgrep", "-u", str(os.getuid()), "-x", "waybar"],
-                capture_output=True
-            )
-            if result.returncode == 0:
-                logger.debug("Waybar is running (non-systemd).")
-                return True
-        except Exception as e:
-            logger.error(f"Error checking Waybar pgrep status: {e}")
+    # A legacy unit or a directly launched bar still owns the same desktop.
+    # Always check processes before starting another, even under systemd.
+    try:
+        result = subprocess.run(
+            ["pgrep", "-u", str(os.getuid()), "-x", "waybar"],
+            capture_output=True
+        )
+        if result.returncode == 0:
+            logger.debug("Waybar is running (non-systemd).")
+            return True
+    except Exception as e:
+        logger.error(f"Error checking Waybar pgrep status: {e}")
 
     return False
 

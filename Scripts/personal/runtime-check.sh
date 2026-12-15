@@ -42,6 +42,10 @@ for option in input:sensitivity input:accel_profile input:natural_scroll general
  check hyprctl getoption "$option"
 done
 check pgrep -a waybar
+bar_count=$(pgrep -u "$(id -u)" -x waybar | wc -l)
+if [[ $bar_count -ne 1 ]]; then
+ echo "FAIL: expected exactly one Waybar process, found $bar_count"; failed=$((failed+1))
+fi
 check pgrep -a hypridle
 check flatpak info com.vivaldi.Vivaldi
 for mime in x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml; do
