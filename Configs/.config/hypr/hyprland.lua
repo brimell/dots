@@ -372,5 +372,11 @@ hl.config({
     input = {
         sensitivity = 0.0,
         accel_profile = "adaptive",
+        force_no_accel = false,
     },
 })
+
+-- Parallels exposes the trackpad as a virtual mouse.
+for _, name in ipairs({"parallels-virtual-mouse", "parallels-virtual-mouse-1"}) do
+    hl.device({name = name, sensitivity = 0.0, accel_profile = "adaptive"})
+end
