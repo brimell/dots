@@ -2,9 +2,23 @@
 set -Eeuo pipefail
 
 ARCHIVE="${1:-}"
+BACKGROUND_IMAGE="${2:-}"
 if [[ -z "$ARCHIVE" || ! -f "$ARCHIVE" ]]; then
-  echo "Usage: $0 /path/to/vivaldi-ui-config.zip" >&2
+  echo "Usage: $0 /path/to/vivaldi-ui-config.zip [/path/to/forest.jpg]" >&2
   exit 2
+fi
+
+if [[ -z "$BACKGROUND_IMAGE" ]]; then
+  for candidate in \
+    "/mnt/psf/Home/Downloads/forest.jpg" \
+    "$HOME/Downloads/forest.jpg" \
+    "/mnt/psf/Home/Downloads/forest.webp" \
+    "$HOME/Downloads/forest.webp"; do
+    if [[ -f "$candidate" ]]; then
+      BACKGROUND_IMAGE="$candidate"
+      break
+    fi
+  done
 fi
 
 APP_ID="com.vivaldi.Vivaldi"
@@ -181,5 +195,44 @@ print("Imported: custom theme colours, layout/toolbars, panels, UI preferences a
 print("Not imported: passwords, cookies, history, bookmarks, tabs, extensions or extension settings.")
 print("The Mac theme's custom background image was not included in the archive and remains unset.")
 PY
+
+if [[ -n "$BACKGROUND_IMAGE" && -f "$BACKGROUND_IMAGE" ]]; then
+  THEME_PACKAGE="$HOME/Downloads/Dark-modified-vivaldi-theme.zip"
+  mkdir -p "$HOME/Downloads"
+  python3 - "$ARCHIVE" "$BACKGROUND_IMAGE" "$THEME_PACKAGE" <<'PY'
+import copy, json, sys, zipfile
+from pathlib import Path
+
+archive, image, output = map(Path, sys.argv[1:])
+with zipfile.ZipFile(archive) as z:
+    prefs = json.loads(z.read("Default/Preferences"))
+themes = prefs.get("vivaldi", {}).get("themes", {}).get("user", [])
+theme = next((copy.deepcopy(t) for t in themes
+              if t.get("id") == "Dark-user-copy"
+              or t.get("name") == "Dark (modified)"), None)
+if theme is None:
+    raise SystemExit("Could not find the Dark (modified) theme in the Mac archive.")
+
+# Vivaldi theme archives carry the image alongside the theme JSON.
+theme["backgroundImage"] = image.name
+theme["defaultBackground"] = image.name
+theme["backgroundPosition"] = "stretch"
+
+with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as z:
+    z.writestr("theme.json", json.dumps(theme, ensure_ascii=False, indent=2) + "\\n")
+    z.write(image, image.name)
+
+print(f"Created complete theme package: {output}")
+print(f"Included background image: {image} ({image.stat().st_size:,} bytes)")
+PY
+  echo
+  echo "To finish installing the complete theme:"
+  echo "  1. Open Vivaldi → vivaldi://settings/themes"
+  echo "  2. Choose Open Theme and select: $THEME_PACKAGE"
+  echo "  3. Install the previewed theme and select it."
+else
+  echo "Forest background image not found. Pass its path as the second argument."
+  echo "Expected by default at /mnt/psf/Home/Downloads/forest.jpg or ~/Downloads/forest.jpg."
+fi
 
 echo "Import complete. Start Vivaldi with: flatpak run $APP_ID"
