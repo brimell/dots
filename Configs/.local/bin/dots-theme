@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cfg="$HOME/.config"
+wallpapers="$HOME/.local/share/wallpapers"
+state="$cfg/hypr/current-theme"
+
+theme="${1:-}"
+
+if [[ -z "$theme" ]]; then
+    theme="$(find "$wallpapers" -mindepth 1 -maxdepth 1 \
+        -type d -printf '%f\n' | sort | rofi -dmenu -p Theme)"
+fi
+
+[[ -n "$theme" && -d "$wallpapers/$theme" ]] || exit 0
+
+wall="$(find "$wallpapers/$theme" -type f \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) \
+    | sort | head -n 1)"
+
+[[ -n "$wall" ]] || exit 1
+
+if [[ -f "$cfg/kitty/themes/$theme.conf" ]]; then
+    ln -sfn "$theme.conf" "$cfg/kitty/themes/theme.conf"
+fi
+
+if [[ -f "$cfg/waybar/themes/$theme.css" ]]; then
+    ln -sfn "$theme.css" "$cfg/waybar/themes/theme.css"
+fi
+
+if [[ -f "$cfg/rofi/themes/$theme.rasi" ]]; then
+    cp "$cfg/rofi/themes/$theme.rasi" "$cfg/rofi/themes/theme.rasi"
+fi
+
+if [[ -d "$cfg/Kvantum/$theme" ]]; then
+    printf '[General]\ntheme=%s\n' "$theme" \
+        > "$cfg/Kvantum/kvantum.kvconfig"
+fi
+
+cat > "$cfg/hypr/hyprpaper.conf" <<CONF
+wallpaper {
+    monitor =
+    path = $wall
+    fit_mode = cover
+}
+splash = false
+CONF
+
+printf '%s\n' "$theme" > "$state"
+
+pkill -x hyprpaper || true
+hyprpaper >/tmp/hyprpaper.log 2>&1 &
+
+pkill -USR2 -x waybar || true
+pkill -USR1 -x kitty || true
+
+notify-send "Desktop theme" "$theme" || true

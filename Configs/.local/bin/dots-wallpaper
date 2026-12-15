@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cfg="$HOME/.config/hypr"
+theme="$(cat "$cfg/current-theme" 2>/dev/null || echo Catppuccin-Mocha)"
+directory="$HOME/.local/share/wallpapers/$theme"
+
+selection="$(find "$directory" -type f \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) \
+    -printf '%f\n' | sort | rofi -dmenu -p Wallpaper)"
+
+[[ -n "$selection" && -f "$directory/$selection" ]] || exit 0
+
+cat > "$cfg/hyprpaper.conf" <<CONF
+wallpaper {
+    monitor =
+    path = $directory/$selection
+    fit_mode = cover
+}
+splash = false
+CONF
+
+pkill -x hyprpaper || true
+hyprpaper >/tmp/hyprpaper.log 2>&1 &

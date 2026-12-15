@@ -165,3 +165,20 @@ tooltip {
     margin-left: 9px;
     padding-left: 3px;
 }
+
+#custom-launcher,
+#custom-notifications {
+    color: @main-fg;
+    background: @main-bg;
+    margin: 4px 0;
+    padding: 0 6px;
+}
+
+
+#custom-theme,
+#custom-wallpaper {
+    color: @main-fg;
+    background: @main-bg;
+    margin: 4px 0;
+    padding: 0 6px;
+}
