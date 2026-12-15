@@ -140,8 +140,15 @@ for index, group in enumerate(src_actions):
             continue
         action = copy.deepcopy(action)
         if isinstance(action.get("shortcuts"), list):
+            def linux_shortcut(shortcut):
+                parts = shortcut.split("+")
+                if "meta" in parts:
+                    parts = [part for part in parts if part != "meta"]
+                    if "ctrl" not in parts:
+                        parts.insert(0, "ctrl")
+                return "+".join(parts)
             action["shortcuts"] = [
-                shortcut.replace("meta+", "ctrl+")
+                linux_shortcut(shortcut)
                 for shortcut in action["shortcuts"]
                 if isinstance(shortcut, str)
             ]
