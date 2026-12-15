@@ -76,3 +76,7 @@ check_require("monitors")
 check_require("hyprland")
 -- --* workflows configuration overrides everything
 check_require("lua_state.workflows")
+
+-- Personal fork: final user policy must follow generated workflows on both entry paths.
+-- See migration/PERSONAL_CUSTOMISATIONS.md before resolving an upstream conflict here.
+check_require("personal-final")

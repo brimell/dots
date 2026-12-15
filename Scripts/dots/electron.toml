@@ -2,8 +2,9 @@
     description = "electron flags for wayland"
 
 
-[[electron-flags.dependency]]
-    pacman = [ "electron" ]
+# Personal adaptation: these are optional application flags, not a requirement
+# to install a standalone Electron runtime. Applications supply their own runtime;
+# Arch Linux ARM does not ship the upstream electron package.
 
 [[electron-flags.files]]
     action      = "preserve"

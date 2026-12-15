@@ -1,0 +1,28 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 29,
+  "include": [
+    "$XDG_DATA_HOME/waybar/modules/*.jsonc"
+  ],
+  "modules-left": [
+    "hyprland/workspaces",
+    "wlr/taskbar",
+    "mpris"
+  ],
+  "modules-center": [
+    "idle_inhibitor",
+    "clock"
+  ],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "custom/gpuinfo",
+    "pulseaudio",
+    "pulseaudio#microphone",
+    "tray",
+    "battery",
+    "custom/cliphist",
+    "custom/power"
+  ]
+}

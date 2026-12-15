@@ -96,7 +96,9 @@ if [ -f /etc/pacman.conf ] && [ ! -f /etc/pacman.conf.hyde.bkp ]; then
     [ "${flg_DryRun}" -eq 1 ] || sudo sed -i "/^#Color/c\Color\nILoveCandy
     /^#VerbosePkgLists/c\VerbosePkgLists
     /^#ParallelDownloads/c\ParallelDownloads = 5" /etc/pacman.conf
+    if [[ $(uname -m) == x86_64 ]]; then
     [ "${flg_DryRun}" -eq 1 ] || sudo sed -i '/^#\[multilib\]/,+1 s/^#//' /etc/pacman.conf
+    fi
 
     print_log -g "[PACMAN] " -b "update :: " "packages..."
     [ "${flg_DryRun}" -eq 1 ] || sudo pacman -Syyu

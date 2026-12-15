@@ -59,7 +59,9 @@ pacman = [
   "qt5-wayland", # wayland support in qt5
   "qt6-wayland", # wayland support in qt6
   # Applications
-  "firefox", # browser
+  "flatpak", # personal Vivaldi browser
+  "python-dbus", # Parallels native display bridge
+  "python-gobject", # Parallels native display bridge
   "ark", # kde file archiver
   "unzip", # extracting zip files
   # No text editor: HyDE runs none of its own, and the one it configures

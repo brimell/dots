@@ -2,3 +2,11 @@
 # Environment variables should be on top
 # Updated config.toml file can be found at $HOME/.local/share/hyde/config.toml
 "$schema" = "https://raw.githubusercontent.com/HyDE-Project/HyDE/refs/heads/master/Configs/.local/share/hyde/schema/config.toml.json"
+
+[desktop.app]
+browser = "flatpak run com.vivaldi.Vivaldi"
+
+[waybar]
+font = "JetBrainsMono Nerd Font"
+scale = 11
+position = "top"

@@ -25,3 +25,10 @@ build
 
 # graphify knowledge-graph cache (local, machine-specific, regenerable via /graphify)
 graphify-out/
+
+# Personal recovery data must remain outside the public tree
+migration/live/
+migration/recovery/
+*.private-backup
+__pycache__/
+*.pyc

@@ -1,66 +1,128 @@
 {
   "layer": "top",
-  "output": ["*"],
   "position": "top",
-  "mode": "dock",
+  "height": 31,
   "exclusive": true,
-  "passthrough": false,
-  "reload_style_on_change": true,
-  "include": [
-    "modules/*json*", // Resolve relative to this config for stable Waybar releases.
-    "$XDG_DATA_HOME/waybar/modules/*json*" // Also support waybar-git's data modules.
-    // "$XDG_CONFIG_HOME/waybar/includes/includes.json" // Deprecated on newer Waybar releases.
+  "modules-left": [
+    "custom/padd",
+    "custom/l_end",
+    "custom/power",
+    "custom/cliphist",
+    "custom/launcher",
+    "custom/wallpaper",
+    "custom/theme",
+    "custom/r_end",
+    "custom/l_end",
+    "hyprland/workspaces",
+    "custom/r_end"
   ],
-  // ? Groups per side
-  "modules-left": ["group/leaf-inverse"],
-  "modules-center": ["group/pill#1", "group/pill-in#center", "group/pill#2"],
-  "modules-right": ["group/leaf"],
-  //  ? Declaring the groups
-  "group/pill#2": {
-    "orientation": "inherit",
-    "modules": ["custom/hyprsunset", "custom/caffeine"]
+  "modules-center": [
+    "custom/l_end",
+    "idle_inhibitor",
+    "clock",
+    "custom/r_end"
+  ],
+  "modules-right": [
+    "tray",
+    "custom/l_end",
+    "cpu",
+    "memory",
+    "network",
+    "pulseaudio",
+    "custom/swaync",
+    "custom/dunst",
+    "custom/r_end",
+    "custom/padd"
+  ],
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "sort-by-number": true,
+    "on-click": "activate",
+    "all-outputs": false
   },
-  "group/pill#1": {
-    "orientation": "inherit",
-    "modules": ["custom/weather"]
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip-format": "Power menu",
+    "on-click": "hyde-shell logoutlaunch 1"
   },
-  "group/leaf-inverse": {
-    "orientation": "inherit",
-    "modules": ["hyprland/workspaces", "wlr/taskbar"]
+  "custom/cliphist": {
+    "format": "\uf0ea",
+    "tooltip-format": "Clipboard history",
+    "on-click": "hyde-shell cliphist -c"
   },
-  "group/pill-in#center": {
-    "orientation": "inherit",
-    "modules": [
-      "keyboard-state",
-      "clock",
-      "custom/updates",
-      "custom/keybindhint",
-      "custom/gamemode"
-    ]
+  "custom/launcher": {
+    "format": "\udb82\udcc7",
+    "tooltip-format": "Applications",
+    "on-click": "hyde-shell rofilaunch d -click-to-exit"
   },
-  "group/leaf": {
-    "orientation": "inherit",
-    "modules": [
-      "privacy",
-      "backlight",
-      "tray",
-      "network#bandwidthUpBytes",
-      "network#bandwidthDownBytes",
-      "custom/bluetooth",
-      "pulseaudio",
-      "pulseaudio#microphone",
-      "battery",
-      "power-profiles-daemon",
-      "custom/gpuinfo",
-      "custom/cpuinfo",
-      "custom/sensorsinfo",
-      "custom/swaync",
-      "custom/dunst",
-      "custom/hyde-menu"
-    ]
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%A %d %B %Y}",
+    "tooltip-format": "<tt>{calendar}</tt>"
   },
-  "group/pill-in#clipboard": {
-    "orientation": "inherit",
-    "modules": ["custom/clipboard"]
-  }
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "\udb82\udd54",
+      "deactivated": "\uf43a"
+    }
+  },
+  "tray": {
+    "icon-size": 18,
+    "spacing": 5
+  },
+  "cpu": {
+    "format": "\uf4bc {usage}%",
+    "interval": 5
+  },
+  "memory": {
+    "format": "\uefc5 {percentage}%",
+    "interval": 5
+  },
+  "network": {
+    "format-ethernet": "\udb85\ude16 Wired",
+    "format-wifi": "\udb82\udd28 {essid}",
+    "format-disconnected": "\uf071 Offline",
+    "tooltip-format": "{ifname}: {ipaddr}"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "\udb81\udf5f",
+    "format-icons": {
+      "default": [
+        "\uf026",
+        "\uf027",
+        "\uf028"
+      ]
+    },
+    "on-click": "pavucontrol",
+    "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+  "custom/l_end": {
+    "format": "  ",
+    "tooltip": false
+  },
+  "custom/r_end": {
+    "format": "  ",
+    "tooltip": false
+  },
+  "custom/padd": {
+    "format": "  ",
+    "tooltip": false
+  },
+  "custom/theme": {
+    "format": "\ue22b",
+    "tooltip-format": "Change theme",
+    "on-click": "hyde-shell theme.select.sh"
+  },
+  "custom/wallpaper": {
+    "format": "\udb83\ude09",
+    "tooltip-format": "Change wallpaper",
+    "on-click": "hyde-shell wallpaper.sh --select --global"
+  },
+  "include": [
+    "modules/*.jsonc",
+    "$XDG_DATA_HOME/waybar/modules/*.jsonc"
+  ]
 }

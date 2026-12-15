@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Start only on Parallels guests, in the actual Wayland session.
+set -euo pipefail
+if ! grep -qi parallels /sys/class/dmi/id/{sys_vendor,product_name} 2>/dev/null &&
+   ! systemd-detect-virt 2>/dev/null | grep -qx parallels; then
+ [[ ${1:-} != --detect ]] || exit 1
+ exit 0
+fi
+[[ ${1:-} != --detect ]] || exit 0
+[[ -n ${WAYLAND_DISPLAY:-} ]] || { echo 'Parallels integration requires Wayland session' >&2; exit 1; }
+command -v prlcc >/dev/null || { echo 'Install Parallels Tools from its matching ISO: prlcc unavailable' >&2; exit 1; }
+# Keep native Wayland agent: do not set X11 backend environment overrides.
+if [[ ${1:-} == --client ]]; then
+ exec env XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland GDK_BACKEND=wayland prlcc -r 100 -t 2000
+fi
+systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE
+# The bridge declines multimonitor mutation; no hard-coded resolution profile.
+systemctl --user start dots-parallels-display.service
+
+if ! pgrep -u "$(id -u)" -x prlcc >/dev/null; then
+ if [[ $(systemctl --user show app-prlcc@autostart.service -p LoadState --value) == loaded ]]; then
+  systemctl --user start app-prlcc@autostart.service
+ else
+  "$0" --client &
+ fi
+fi

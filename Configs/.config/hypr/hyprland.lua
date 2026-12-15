@@ -11,7 +11,11 @@ if not hyde then
 		error("HyDE is not installed at " .. entry .. ". Run install.sh -r, or point Hyprland at your own config.")
 	end
 	handle:close()
+	_G.dots_loading_hyde = true
 	dofile(entry)
+	_G.dots_loading_hyde = nil
+	require("personal").finalise()
+	return
 end
 
 -- Your Hyprland configuration. HyDE never overwrites this file.
@@ -42,3 +46,5 @@ end
 -- The full reference is KEYBINDINGS.md in the HyDE repository.
 --
 -- Other Lua files next to this one can be pulled in with require("name").
+
+require("personal") -- personal-final.lua applies policy after workflows.

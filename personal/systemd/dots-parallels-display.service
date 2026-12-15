@@ -1,0 +1,11 @@
+[Unit]
+Description=Parallels native Wayland display compatibility
+PartOf=graphical-session.target
+After=graphical-session.target
+[Service]
+ExecCondition=%h/.local/bin/dots-parallels-session --detect
+Type=dbus
+BusName=org.gnome.Mutter.DisplayConfig
+ExecStart=/usr/bin/python3 %h/.local/bin/parallels-display-bridge.py
+Restart=on-failure
+RestartSec=3

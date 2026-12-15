@@ -1,0 +1,11 @@
+[Default Applications]
+text/html=com.vivaldi.Vivaldi.desktop
+application/xhtml+xml=com.vivaldi.Vivaldi.desktop
+x-scheme-handler/http=com.vivaldi.Vivaldi.desktop
+x-scheme-handler/https=com.vivaldi.Vivaldi.desktop
+
+[Added Associations]
+text/html=com.vivaldi.Vivaldi.desktop;
+application/xhtml+xml=com.vivaldi.Vivaldi.desktop;
+x-scheme-handler/http=com.vivaldi.Vivaldi.desktop;
+x-scheme-handler/https=com.vivaldi.Vivaldi.desktop;

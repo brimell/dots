@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Real keyboard LEDs only. Parallels cannot change the host Mac keyboard light.
+command -v brightnessctl >/dev/null || { echo 'dots-kbdlight: install brightnessctl' >&2; exit 1; }
+mapfile -t devices < <(brightnessctl --list --machine-readable | awk -F, '$2 == "leds" && $1 ~ /kbd_backlight/ {print $1}')
+((${#devices[@]})) || { echo 'dots-kbdlight: no keyboard backlight device exposed' >&2; exit 1; }
+case "${1:-}" in +) change='50%+';; -) change='50%-';; *) echo 'Usage: dots-kbdlight +|-' >&2; exit 2;; esac
+for device in "${devices[@]}"; do brightnessctl --device="$device" set "$change"; done
